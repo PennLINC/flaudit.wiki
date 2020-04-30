@@ -77,3 +77,7 @@ For example, if the project is supposed to have 2 gears in the curation stage, 1
 The only requirement is that you know the internal label of the gear that Flywheel uses -- *this is different to the labels that appear in the GUI*. To get the internal label of a gear, simply type `fw job list-gears` at the command line. Otherwise, the user defined labels and the positions of the gears are up to the user to provide.
 
 If you are unfamiliar with how to create JSON documents, see [this tutorial](https://www.tutorialspoint.com/json/json_quick_guide.htm).
+
+# Running
+
+`flaudit` runs only from the project level; to run, navigate to the project's "Analysis" tab and hit "Run Analysis Gear". Use your workflow document as an input, and hit "Run Analysis". `flaudit` will not run successfully from the session level.
