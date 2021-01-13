@@ -19,65 +19,8 @@ More features can be added at users' requests!
 
 # Inputs
 
-The only input to `flaudit` is a workflow document, written in JSON. The workflow document is used to compare the user's ideal workflow to the workflow of gears that have run in the project. In other words, this document is used to tell `flaudit` how the flow of gears *should* be, so that `flaudit` can count how many sessions met this criteria. **It is not a required input** (but it's pretty cool). 
-
-The basic format of a gear workflow document takes this form:
-
-```
-{
-  <USER DEFINED STAGE LABEL>:
-
-    {
-      "gear_name": <FW INTERNAL GEAR LABEL>
-      "position": <POSITION IN WORKFLOW>
-      "type": <USER DEFINED GEAR TYPE>
-    }
-}
-```
-And would be saved as `workflow.json`
-
-For example, if the project is supposed to have 2 gears in the curation stage, 1 gear in the preprocessing stage, and 1 gear in the analysis stage, a JSON workflow document describing this may look like the one below:
-
-```
-{
-  "BIDScuration":
-
-    {
-      "gear_name": "fw-heudiconv",
-      "position": 1,
-      "type": "curation"
-    },
-
-  "CognitiveData":
-
-    {
-      "gear_name": "scale-info-uploader",
-      "position": 2,
-      "type": "curation"
-    },
-  
-  "fmriprep":
-    
-    {
-      "gear_name": "fmriprep-hpc",
-      "position": 3,
-      "type": "preprocessing"
-    },
-    
-    "XCP":
-    
-    {
-      "gear_name": "xcpengine-fw",
-      "position": 4,
-      "type": "analysis"
-    }
-}
-```
-
-The only requirement is that you know the internal label of the gear that Flywheel uses -- *this is different to the labels that appear in the GUI*. To get the internal label of a gear, simply type `fw job list-gears` at the command line. Otherwise, the user defined labels and the positions of the gears are up to the user to provide.
-
-If you are unfamiliar with how to create JSON documents, see [this tutorial](https://www.tutorialspoint.com/json/json_quick_guide.htm).
+The only input to `flaudit` is a *template subject* a subject from the Flywheel project who serves as an exemplar for other subjects to be compared against. This subject should be chosen based on the fact that they have both complete input data and analyses.  This allows flaudit to determine if other subjects in the project have equally complete data, or are missing specific raw data or analytic output
 
 # Running
 
-`flaudit` runs only from the project level; to run, navigate to the project's "Analysis" tab and hit "Run Analysis Gear". Use your workflow document as an input, and hit "Run Analysis". `flaudit` will not run successfully from the session level.
+`flaudit` runs only from the project level; to run, navigate to the project's "Analysis" tab and hit "Run Analysis Gear". Type your template subject into the input box, and hit "Run Analysis". `flaudit` will not run successfully from the session level.
